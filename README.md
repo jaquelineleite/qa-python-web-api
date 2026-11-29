@@ -22,6 +22,7 @@ A suíte não implementa testes de banco de dados, carga, segurança, contratos 
 - `tests/test_users_resilience.py`: falhas simuladas de transporte, sem HTTP externo.
 - `examples/conversational_assistant.py` e `tests/test_conversational_inputs.py`: exemplo determinístico de intenções por texto e validação do fluxo WAV com transcrição simulada.
 - `docs/conversational-input-tests.md`: escopo, execução e limitações dos testes de texto e áudio.
+- `docs/test-strategy.md`: estratégia de teste baseada em risco, prioridades, critérios de saída e riscos residuais.
 - `.github/workflows/conversational-tests.yml`: CI independente para os testes conversacionais.
 - `api_client.py`: função pequena para GET com timeout configurável e propagação de erros.
 - `tests/conftest.py`: fixture com URL-base da API.

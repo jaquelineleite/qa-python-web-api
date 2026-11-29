@@ -1,6 +1,8 @@
 # Matriz de rastreabilidade e revisão de qualidade
 
-Revisão estática em 17/11/2026 da branch `main`. Requisitos são hipóteses didáticas, não contratos oficiais dos serviços externos. **Presença de teste no código não equivale a execução aprovada.**
+Revisão documental em 29/11/2026 da branch `main`. Requisitos são hipóteses didáticas, não contratos oficiais dos serviços externos. **Presença de teste no código não equivale a execução aprovada.**
+
+Os critérios de priorização, a avaliação de riscos residuais e as decisões de cobertura estão em [test-strategy.md](test-strategy.md).
 
 | ID | Comportamento esperado | Teste / cobertura | Evidência e limite |
 | --- | --- | --- | --- |
@@ -16,12 +18,19 @@ Revisão estática em 17/11/2026 da branch `main`. Requisitos são hipóteses di
 | REQ-API-008 | Mesma chave com payload diferente é rejeitada | `test_orders_idempotency.py`; 409 e um registro | PR #10; contrato didático |
 | REQ-API-009 | Chaves distintas geram pedidos distintos | `test_orders_idempotency.py`; dois IDs e dois registros | PR #10; sem banco |
 | REQ-API-010 | Chave ausente é rejeitada | `test_orders_idempotency.py`; 400, zero registros | PR #10; sem banco |
+| REQ-CONV-001 | Variações de pergunta sobre saldo recebem resposta demonstrativa | `tests/test_conversational_inputs.py::test_text_variations_return_demo_balance` | PR #13; lógica local, não sistema financeiro |
+| REQ-CONV-002 | Variações de pergunta sobre extrato recebem resposta demonstrativa | `tests/test_conversational_inputs.py::test_text_variations_return_demo_statement` | PR #13; lógica local, não sistema financeiro |
+| REQ-CONV-003 | Texto desconhecido recebe fallback | `tests/test_conversational_inputs.py::test_unrecognized_text_returns_fallback` | PR #13; comportamento determinístico local |
+| REQ-CONV-004 | WAV válido é encaminhado ao transcritor simulado | `tests/test_conversational_inputs.py::test_valid_wav_is_passed_to_transcriber_and_transcript_is_answered` | PR #13; não valida reconhecimento de fala |
+| REQ-CONV-005 | Transcrição vazia recebe fallback | `tests/test_conversational_inputs.py::test_empty_transcript_returns_fallback` | PR #13; o transcritor é um stub |
+| REQ-CONV-006 | Áudio vazio ou inválido é rejeitado antes da transcrição | `tests/test_conversational_inputs.py::test_empty_or_invalid_audio_is_rejected` | PR #13; fixture sintética, sem fala real |
 
 ## CI e evidências
 
 - [API tests #3](https://github.com/jaquelineleite/qa-python-web-api/actions/runs/43538355446): aprovação histórica documentada em 14/11/2026 para escopo anterior. Não valida automaticamente PRs #8–#10.
 - [Workflow API](../.github/workflows/api-tests.yml): executa `test_users_api.py`, `test_users_contract.py`, `test_users_resilience.py` e `test_orders_idempotency.py`; gera `reports/api-results.xml` e publica artefato JUnit com retenção de 7 dias.
 - [Workflow Web](../.github/workflows/web-smoke.yml): executa `test_login.py` no Chromium; gera `reports/web-results.xml` e publica artefato JUnit com retenção de 7 dias.
+- [Workflow conversacional](../.github/workflows/conversational-tests.yml): executa `test_conversational_inputs.py` e publica artefato JUnit; os testes usam transcrição simulada.
 - A consulta ao conector não retornou execuções associadas ao último commit mergeado; isso **não comprova** que não houve execução. Conferir [Actions](https://github.com/jaquelineleite/qa-python-web-api/actions) e os checks do PR antes do merge.
 - Relatório JUnit é evidência de execução quando produzido por um job verificável, não de cobertura total, persistência ou comportamento de produção.
 
