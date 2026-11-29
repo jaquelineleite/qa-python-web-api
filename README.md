@@ -7,7 +7,8 @@ Projeto independente de estudos em Quality Engineering, com testes automatizados
 | Camada | Aplicação | Ferramentas | Cobertura implementada |
 | --- | --- | --- | --- |
 | Web | [SauceDemo](https://www.saucedemo.com/) | Playwright + Pytest | Login válido e senha inválida (2 testes) |
-| API REST | [JSONPlaceholder](https://jsonplaceholder.typicode.com/) | Requests + Pytest | GET de usuários existentes (IDs 1, 2, 3) e inexistentes (0, 999999): 5 casos; contrato estrutural selecionado (IDs 1 e 10) e borda do dataset (ID 11): 3 casos adicionais |\n| Conversacional (didático) | Exemplo local controlado | Python + Pytest | Texto em português e fluxo de áudio WAV com transcrição simulada; sem serviço externo |
+| API REST | [JSONPlaceholder](https://jsonplaceholder.typicode.com/) | Requests + Pytest | GET de usuários existentes (IDs 1, 2, 3) e inexistentes (0, 999999): 5 casos; contrato estrutural selecionado (IDs 1 e 10) e borda do dataset (ID 11): 3 casos adicionais |
+| Conversacional (didático) | Exemplo local controlado | Python + Pytest | Texto em português e fluxo de áudio WAV com transcrição simulada; sem serviço externo |
 
 A suíte não implementa testes de banco de dados, carga, segurança, contratos completos de API ou fluxos de compra. O exemplo conversacional é didático: não reconhece fala real nem se conecta a um assistente bancário.
 
@@ -18,7 +19,10 @@ A suíte não implementa testes de banco de dados, carga, segurança, contratos 
 - `tests/test_login.py`: dois cenários de autenticação com Playwright.
 - `tests/test_users_api.py`: consultas HTTP e verificações de status e campos JSON.
 - `tests/test_users_contract.py`: contrato estrutural selecionado e limite do dataset de demonstração.
-- `tests/test_users_resilience.py`: falhas simuladas de transporte, sem HTTP externo.\n- `examples/conversational_assistant.py` e `tests/test_conversational_inputs.py`: exemplo determinístico de intenções por texto e validação do fluxo WAV com transcrição simulada.\n- `docs/conversational-input-tests.md`: escopo, execução e limitações dos testes de texto e áudio.\n- `.github/workflows/conversational-tests.yml`: CI independente para os testes conversacionais.
+- `tests/test_users_resilience.py`: falhas simuladas de transporte, sem HTTP externo.
+- `examples/conversational_assistant.py` e `tests/test_conversational_inputs.py`: exemplo determinístico de intenções por texto e validação do fluxo WAV com transcrição simulada.
+- `docs/conversational-input-tests.md`: escopo, execução e limitações dos testes de texto e áudio.
+- `.github/workflows/conversational-tests.yml`: CI independente para os testes conversacionais.
 - `api_client.py`: função pequena para GET com timeout configurável e propagação de erros.
 - `tests/conftest.py`: fixture com URL-base da API.
 - `docs/test-plan.md`: plano de testes web e registros históricos de execução.
