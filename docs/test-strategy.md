@@ -51,6 +51,6 @@ As notas abaixo são uma avaliação qualitativa do laboratório em 29/11/2026, 
 
 Revisar a matriz quando houver mudança no alvo ou contrato, inclusão de autenticação ou operação de escrita, integração real de voz, execução paralela, incidente reproduzido, ou alteração relevante no pipeline.
 
-## Referência de senioridade
+## Princípios de maturidade
 
-A abordagem aplica os princípios de priorização por risco, escolha de cobertura, custo de manutenção, isolamento de dados, sistemas distribuídos e revisão contínua discutidos em *Do Jr ao QA Lead*, capítulos 2, 3, 7, 11 e 13–16 (p. 17–23, 51–52 e 61–72). O critério é demonstrar decisões justificadas e limites claros, não adicionar ferramentas por volume.
+A estratégia privilegia priorização por risco, cobertura adequada ao comportamento, custo de manutenção, isolamento de dados, atenção a falhas distribuídas e revisão contínua. O critério é demonstrar decisões justificadas e limites claros, sem adicionar ferramentas ou testes por volume.
