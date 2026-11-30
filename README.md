@@ -24,6 +24,8 @@ A suíte não implementa testes de banco de dados, carga, segurança, contratos 
 - `docs/conversational-input-tests.md`: escopo, execução e limitações dos testes de texto e áudio.
 - `docs/test-strategy.md`: estratégia de teste baseada em risco, prioridades, critérios de saída e riscos residuais.
 - `.github/workflows/conversational-tests.yml`: CI independente para os testes conversacionais.
+- `.github/workflows/quality-checks.yml`: lint Ruff e duas execuções pseudoaleatórias das suítes locais controladas.
+- `requirements-quality.txt` e `pyproject.toml`: ferramentas de qualidade fixadas e configuração inicial do Ruff.
 - `api_client.py`: função pequena para GET com timeout configurável e propagação de erros.
 - `tests/conftest.py`: fixture com URL-base da API.
 - `docs/test-plan.md`: plano de testes web e registros históricos de execução.
@@ -64,6 +66,19 @@ Gerar relatório JUnit XML da API:
 ```bash
 python -m pytest tests/test_users_api.py tests/test_users_contract.py tests/test_users_resilience.py -v --junitxml=reports/api-results.xml
 ```
+
+## Qualidade de código e determinismo
+
+Instale as dependências e execute o lint e as suítes sem rede externa ou navegador, em duas ordens reproduzíveis:
+
+```bash
+python -m pip install -r requirements.txt -r requirements-quality.txt
+python -m ruff check .
+python -m pytest tests/test_conversational_inputs.py tests/test_orders_idempotency.py tests/test_users_resilience.py --randomly-seed=1729
+python -m pytest tests/test_conversational_inputs.py tests/test_orders_idempotency.py tests/test_users_resilience.py --randomly-seed=41041
+```
+
+As seeds mudam a ordem pseudoaleatória e permitem reproduzir uma falha. Isso verifica dependência de ordem nesses três módulos; não equivale a executar testes em paralelo.
 
 ## Evidências e status
 
