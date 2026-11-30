@@ -1,0 +1,52 @@
+name: Code quality and deterministic tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Ruff and isolated Pytest suites (Python 3.12)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-quality.txt
+
+      - name: Install project and quality dependencies
+        run: python -m pip install -r requirements.txt -r requirements-quality.txt
+
+      - name: Check Python code
+        run: python -m ruff check .
+
+      - name: Run isolated suites in randomized order (seed 1729)
+        run: >-
+          python -m pytest
+          tests/test_conversational_inputs.py
+          tests/test_orders_idempotency.py
+          tests/test_users_resilience.py
+          --randomly-seed=1729
+
+      - name: Repeat isolated suites in randomized order (seed 41041)
+        run: >-
+          python -m pytest
+          tests/test_conversational_inputs.py
+          tests/test_orders_idempotency.py
+          tests/test_users_resilience.py
+          --randomly-seed=41041
