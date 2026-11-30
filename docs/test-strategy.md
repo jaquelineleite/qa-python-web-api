@@ -28,7 +28,7 @@ As notas abaixo são uma avaliação qualitativa do laboratório em 29/11/2026, 
 | R-04 | Repetição de uma escrita cria pedidos duplicados | 2 × 3 = 6 | Alta | A API local tem casos sequenciais para chave/payload repetidos, chaves distintas e chave ausente. Concorrência, persistência e recuperação após perda da resposta não estão comprovadas. |
 | R-05 | Áudio vazio ou inválido interrompe o fluxo conversacional | 2 × 2 = 4 | Média | O exemplo local valida WAV sintético e transcrição simulada. Isso não testa fala reconhecida. |
 | R-06 | Fala real é transcrita incorretamente ou leva à intenção errada | 2 × 3 = 6 | Alta | Não há motor de reconhecimento nem gravações reais no escopo atual. É lacuna conhecida; não afirmar cobertura de reconhecimento, sotaque, ruído ou latência. |
-| R-07 | Estado compartilhado causa resultados diferentes em execução paralela | 2 × 2 = 4 | Média | Os testes atuais não demonstram execução paralela segura. A idempotência local é sequencial e não prova ausência de condição de corrida. |
+| R-07 | Estado compartilhado causa resultados diferentes em execução paralela | 2 × 2 = 4 | Média | O workflow de qualidade executa três suítes locais em ordem pseudoaleatória com duas seeds. Isso pode revelar dependência de ordem quando o workflow passar; não valida concorrência real. A idempotência local segue sequencial e não prova ausência de condição de corrida. |
 
 ## Decisões de teste
 
@@ -38,6 +38,7 @@ As notas abaixo são uma avaliação qualitativa do laboratório em 29/11/2026, 
 4. Usar mocks para isolar dependências e testar tratamento de falha. Documentar que um mock não comprova o comportamento do serviço substituído.
 5. Cada caso deve ter entrada independente, resultado verificável e limpeza de estado quando aplicável. Não depender de ordem entre testes.
 6. Manter a rastreabilidade entre requisito didático, risco, caso automatizado, resultado e defeito conhecido na [matriz de rastreabilidade](traceability.md).
+7. Executar as suítes locais controladas com mais de uma seed de ordem pseudoaleatória. Registrar e reproduzir a seed que revelar dependência de estado; não confundir isso com paralelização.
 
 ## Critérios de saída por mudança
 
