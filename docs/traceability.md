@@ -31,6 +31,7 @@ Os critérios de priorização, a avaliação de riscos residuais e as decisões
 - [Workflow API](../.github/workflows/api-tests.yml): executa `test_users_api.py`, `test_users_contract.py`, `test_users_resilience.py` e `test_orders_idempotency.py`; gera `reports/api-results.xml` e publica artefato JUnit com retenção de 7 dias.
 - [Workflow Web](../.github/workflows/web-smoke.yml): executa `test_login.py` no Chromium; gera `reports/web-results.xml` e publica artefato JUnit com retenção de 7 dias.
 - [Workflow conversacional](../.github/workflows/conversational-tests.yml): executa `test_conversational_inputs.py` e publica artefato JUnit; os testes usam transcrição simulada.
+- [Workflow de qualidade](../.github/workflows/quality-checks.yml): aplica Ruff e executa em duas seeds os módulos locais de conversa, idempotência local e resiliência mockada. Esse teste de ordem não comprova execução concorrente.
 - A consulta ao conector não retornou execuções associadas ao último commit mergeado; isso **não comprova** que não houve execução. Conferir [Actions](https://github.com/jaquelineleite/qa-python-web-api/actions) e os checks do PR antes do merge.
 - Relatório JUnit é evidência de execução quando produzido por um job verificável, não de cobertura total, persistência ou comportamento de produção.
 
